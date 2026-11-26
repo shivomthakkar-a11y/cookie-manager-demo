@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { randomBytes } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 
 // TEMPORARY, for PRI-87 manual verification.
 // Restore the original with:  cp ../.demo-vite.restore vite.config.js
@@ -156,7 +157,23 @@ function strictCsp() {
 // html.cspNonce makes Vite nonce the <style> tags it injects for imported CSS.
 // Scraper demo: no CSP. The embeds (Instagram, TikTok, Reddit, Stripe...) inject
 // inline styles that a nonce-only policy blocks.
-export default defineConfig({ plugins: [react()], base: '/' })
+export default defineConfig({ plugins: [react(), fontLabSlowFont()], base: '/' })
+
+// Dev twin of functions/font-lab/slow.js (Cloudflare Pages Function).
+function fontLabSlowFont() {
+    return {
+        name: 'font-lab-slow-font',
+        configureServer(server) {
+            server.middlewares.use('/font-lab/slow', (req, res) => {
+                setTimeout(() => {
+                    res.setHeader('content-type', 'font/woff2')
+                    res.setHeader('cache-control', 'no-store')
+                    res.end(readFileSync('public/font-lab/brand.woff2'))
+                }, 2500)
+            })
+        }
+    }
+}
 
 // DISABLE CSP - uncomment the block below to serve no policy header at all.
 // The banner must still render and work exactly the same, which is the whole
