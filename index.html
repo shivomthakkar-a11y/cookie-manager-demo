@@ -12,12 +12,18 @@
     rel="stylesheet">
   <title>Privy Cookie Lab</title>
 
-  <!-- Google Tag Manager -->
+  <!-- Google Tag Manager. ?gtm=basic|advanced picks the Consent Mode container for this tab. -->
+  <script>(function(){
+    var ids={basic:'GTM-WQSDWT9B',advanced:'GTM-KS3M7CSF'},key='privyLabGtm',mode;
+    try{mode=new URLSearchParams(location.search).get('gtm');
+      if(ids[mode])sessionStorage.setItem(key,mode);else mode=sessionStorage.getItem(key);}catch(e){}
+    window.privyLabGtm={mode:ids[mode]?mode:'basic'};window.privyLabGtm.id=ids[window.privyLabGtm.mode];
+  })();</script>
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-WQSDWT9B');</script>
+  })(window,document,'script','dataLayer',window.privyLabGtm.id);</script>
   <!-- End Google Tag Manager -->
    
 
@@ -144,7 +150,8 @@
     <div class="lab-grid">
       <div class="lab-card" data-lab-vendor="Google Tag Manager" data-lab-hosts="www.googletagmanager.com">
         <div class="lab-top"><span class="lab-name">Google Tag Manager</span><span class="lab-chip"></span></div>
-        <div class="lab-embed lab-embed-pad lab-note">Container GTM-WQSDWT9B</div>
+        <div class="lab-embed lab-embed-pad lab-note" id="lab-gtm-note">Container GTM-WQSDWT9B</div>
+        <script>document.getElementById('lab-gtm-note').textContent='Container '+window.privyLabGtm.id+' ('+window.privyLabGtm.mode+' Consent Mode)';</script>
         <div class="lab-meta"><span class="lab-tag">inline script</span> loads the container</div>
       </div>
       <div class="lab-card" data-lab-vendor="Google Analytics 4" data-lab-hosts="google-analytics.com">
