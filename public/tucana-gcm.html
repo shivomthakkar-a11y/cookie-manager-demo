@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tucana banner - Consent Mode test</title>
+
+<!-- Google Tag Manager. ?gtm=basic|advanced picks the Consent Mode container (default basic). -->
+<script>
+  var gtmIds = { basic: 'GTM-WQSDWT9B', advanced: 'GTM-KS3M7CSF' };
+  var gtmMode = new URLSearchParams(location.search).get('gtm');
+  var gtmId = gtmIds[gtmMode] || gtmIds.basic;
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer',gtmId);
+</script>
+<!-- End Google Tag Manager -->
+
+<!-- Strict CSP? Put nonce="YOUR_NONCE" on the tag below, and make sure both script-src and style-src accept that nonce (the banner nonces its stylesheets too). Injecting this tag from your own script? Set s.nonce = "YOUR_NONCE" on the element, or window.Privy = window.Privy || {}; window.Privy.nonce = "YOUR_NONCE"; if you cannot (that fallback needs 'strict-dynamic' in script-src, or the injected tag never runs). -->
+<script type="text/javascript" src="https://privy.idfy.com/cookie-manager/cookie-banner/assets/6a6c58d9a14c/6ef84cb1-ef05-451c-b472-d392c7a82d54"></script>
+</head>
+<body style="font-family:sans-serif;margin:2rem">
+  <h1>Tucana banner - Consent Mode test page</h1>
+  <p>Banner: privy.idfy.com (tucana), OU 6a6c58d9a14c.</p>
+  <p>GTM container: <strong id="gtm"></strong> &middot; <a href="?gtm=basic">basic</a> | <a href="?gtm=advanced">advanced</a></p>
+  <script>document.getElementById('gtm').textContent = gtmId;</script>
+</body>
+</html>
