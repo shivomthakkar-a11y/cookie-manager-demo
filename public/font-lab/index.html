@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banner font lab</title>
+  <script>
+    // Runs before the banner so it cannot write consent back on unload.
+    if (sessionStorage.getItem('font-lab-reset')) {
+      localStorage.clear()
+      sessionStorage.clear()
+      for (const name of document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter(Boolean)) {
+        document.cookie = `${name}=; max-age=0; path=/`
+        document.cookie = `${name}=; max-age=0; path=/; domain=${location.hostname}`
+      }
+    }
+  </script>
+  <!-- The host's one banner. Set its font mode, type and settings button in the dashboard (PRI-3143). -->
+  <script type="text/javascript" src="https://privy.idfystaging.com/cookie-manager/cookie-banner/assets/72c53aa1642b/18df50bc-dccb-4394-910d-1092070423c5"></script>
+  <script>
+    // Each case sets up the page's own fonts; the banner should follow the font most visible text uses.
+    (() => {
+    window.FONT_CASES = {
+      google: { label: 'Google font (Poppins)', head: 'poppins', main: 'Poppins', expect: 'Poppins.' },
+      'google-400': { label: 'Google font, 400 only', head: 'poppins400', main: 'Poppins', expect: 'Poppins (bold is synthesised).' },
+      brand: { label: 'Self-hosted brand font', face: 'brand.woff2', main: '"Brand Sans"', expect: 'Brand Sans.' },
+      system: { label: 'System font (Georgia)', main: 'Georgia', expect: 'Georgia, straight away.' },
+      slow: { label: 'Slow font (2.5 s, block)', face: 'slow?t=' + Date.now(), main: '"Brand Sans"', expect: 'sans-serif first, Brand Sans after about 2.5 s. Banner text never blank.' },
+      missing: { label: 'Font file 404', face: 'missing.woff2', main: '"Brand Sans"', expect: 'stays sans-serif.' },
+      hidden: { label: 'Most text display:none', head: 'poppins', main: 'Georgia', extra: 'hidden', expect: 'Georgia (hidden Poppins text is ignored).' },
+      opacity: { label: 'Most text opacity:0', head: 'poppins', main: 'Georgia', extra: 'opacity', expect: 'Poppins (opacity:0 text counts).' },
+      late: { label: 'Copy rendered 2 s after load', head: 'poppins', main: 'Georgia', extra: 'late', expect: 'Georgia, then Poppins on the 3 s read.' },
+      after: { label: 'Font changes 5 s after load', head: 'poppins', main: 'Poppins', extra: 'after', expect: 'Poppins, and stays Poppins after the page turns Georgia.' }
+    }
+    const params = new URLSearchParams(location.search)
+    window.FONT_CASE_ID = window.FONT_CASES[params.get('font')] ? params.get('font') : 'google'
+    const c = window.FONT_CASES[window.FONT_CASE_ID]
+    const GOOGLE = {
+      poppins: 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap',
+      poppins400: 'https://fonts.googleapis.com/css2?family=Poppins:wght@400&display=swap'
+    }
+    if (c.head) {
+      document.write(`<link rel="stylesheet" href="${GOOGLE[c.head]}">`)
+    }
+    if (c.face) {
+      document.write(`<style>@font-face{font-family:"Brand Sans";src:url(/font-lab/${c.face}) format("woff2");font-weight:200 800;font-display:block}</style>`)
+    }
+    document.write(`<style>body{font-family:${c.main}, serif}</style>`)
+    })()
+  </script>
+  <style>
+    body { margin: 0; color: #111; background: #fff; line-height: 1.6; }
+    .lab-panel { background: #f4f4f5; border-bottom: 1px solid #d4d4d8; padding: 12px 16px; font-size: 14px; }
+    .lab-panel form { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+    .lab-panel label { display: flex; flex-direction: column; gap: 2px; }
+    .lab-panel select, .lab-panel button { font: inherit; padding: 6px 8px; }
+    .lab-log { margin: 8px 0 0; font: 12px/1.4 ui-monospace, Menlo, monospace; white-space: pre-wrap; max-height: 9em; overflow: auto; }
+    main { padding: 16px; max-width: 760px; }
+    @media (max-width: 480px) { .lab-panel form > * { flex: 1 1 100%; } }
+  </style>
+</head>
+
+<body>
+  <div class="lab-panel">
+    <form id="lab-form">
+      <label>Site font <select name="font" id="lab-font"></select></label>
+      <label>Banner language <select name="privy_lang" id="lab-lang">
+          <option value="">Banner default</option>
+          <option value="en">English</option>
+          <option value="hi">Hindi</option>
+          <option value="mr">Marathi</option>
+          <option value="gu">Gujarati</option>
+          <option value="ta">Tamil</option>
+        </select></label>
+      <button type="submit">Apply</button>
+      <button type="button" id="lab-reset">Clear consent and reload</button>
+    </form>
+    <div id="lab-expect"></div>
+    <pre class="lab-log" id="lab-log"></pre>
+  </div>
+  <main id="lab-main"></main>
+
+  <script>
+    (() => {
+    const LAB = window.FONT_CASES[window.FONT_CASE_ID]
+    const COPY = 'Our products help you live healthier, with honest labels and lab-tested ingredients. '
+    const main = document.getElementById('lab-main')
+    const para = (n, style = '') => `<p style="${style}">${COPY.repeat(n)}</p>`
+    main.innerHTML = '<h1>Wellness essentials</h1>' + para(LAB.extra === 'late' ? 1 : 3)
+    if (LAB.extra === 'hidden') main.innerHTML += `<div style="display:none;font-family:Poppins">${para(30)}</div>`
+    if (LAB.extra === 'opacity') main.innerHTML += `<div style="opacity:0;font-family:Poppins">${para(30)}</div>`
+    addEventListener('load', () => {
+      if (LAB.extra === 'late') setTimeout(() => { main.insertAdjacentHTML('beforeend', `<div style="font-family:Poppins">${para(30)}</div>`); log('page: copy rendered in Poppins') }, 2000)
+      if (LAB.extra === 'after') setTimeout(() => { document.body.style.fontFamily = 'Georgia, serif'; log('page: switched to Georgia') }, 5000)
+    })
+
+    const params = new URLSearchParams(location.search)
+    const fontSelect = document.getElementById('lab-font')
+    for (const [id, c] of Object.entries(window.FONT_CASES)) fontSelect.add(new Option(c.label, id, false, id === window.FONT_CASE_ID))
+    document.getElementById('lab-lang').value = params.get('privy_lang') || ''
+    document.getElementById('lab-expect').textContent = 'Expected banner font (match my website): ' + LAB.expect + ' Device default: sans-serif in every case. Banner language needs browser-language selection on in the banner settings; otherwise use the language menu on the banner.'
+    document.getElementById('lab-form').addEventListener('submit', (e) => {
+      e.preventDefault()
+      const next = new URLSearchParams()
+      next.set('font', fontSelect.value)
+      const lang = document.getElementById('lab-lang').value
+      if (lang) next.set('privy_lang', lang)
+      location.search = next.toString()
+    })
+    document.getElementById('lab-reset').addEventListener('click', () => {
+      sessionStorage.setItem('font-lab-reset', '1')
+      location.reload()
+    })
+
+    const out = document.getElementById('lab-log')
+    function log(msg) { out.textContent += `${(performance.now() / 1000).toFixed(1)} s  ${msg}\n` }
+    function bannerFont() {
+      const el = [...document.querySelectorAll('[class*="privy-cmp-"] button, [class*="privy-cmp-"] p')].find((e) => e.offsetParent)
+      return el ? getComputedStyle(el).fontFamily : null
+    }
+    let lastVar = null
+    let lastFont = null
+    let switched = false
+    function check() {
+      const v = document.documentElement.style.getPropertyValue('--privy-cmp-font-name').trim()
+      if (v && v !== lastVar) { lastVar = v; switched = true; log(`banner switched to: ${v}`) }
+      const f = bannerFont()
+      if (f && f !== lastFont) { lastFont = f; log(`banner renders in: ${f}`) }
+    }
+    new MutationObserver(check).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] })
+    const poll = setInterval(check, 250)
+    addEventListener('load', () => {
+      log('page: load')
+      setTimeout(() => {
+        clearInterval(poll)
+        check()
+        if (!lastFont) log('no banner on screen (consent already given? use "Clear consent and reload")')
+        else if (!switched) log('banner kept its default font (device mode, or a banner built before PRI-3143)')
+      }, 9000)
+    })
+    })()
+  </script>
+</body>
+
+</html>

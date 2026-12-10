@@ -64,8 +64,6 @@ button:focus-visible {
 }
 
 
-
-
 /* Test vendors section. It lives in index.html outside the React root, and the
    strict CSP blocks inline style attributes, so it is styled here. */
 .test-vendors {
