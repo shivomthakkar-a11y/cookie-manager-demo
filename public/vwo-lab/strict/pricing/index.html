@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VWO lab (strict) /pricing/</title>
+<!-- PRI-3724 lab: banner built from feat/vwo-consent-integration, loaded before GTM and the VWO SmartCode. -->
+<script src="/vwo-lab/banner-strict.js"></script>
+<script>(function(){var q=/[?&]gtm=(on|off)/.exec(location.search);if(q)sessionStorage.setItem('vwoLabGtm',q[1]);if(sessionStorage.getItem('vwoLabGtm')!=='on')return;(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KS3M7CSF');})();</script>
+<script src="https://edge.wingify.net/tag/1317174.js"></script>
+</head>
+<body>
+<h1 id="h">VWO lab: strict /pricing/</h1>
+<nav><a href="/vwo-lab/strict/">/home</a> | <a href="/vwo-lab/strict/pricing/">/pricing/</a> | <a href="/vwo-lab/strict/deep/inner/">/deep/inner/</a></nav>
+<p>GTM is <span id="gtm"></span> (<a href="?gtm=on">on</a> / <a href="?gtm=off">off</a>).</p>
+<script>document.getElementById('gtm').textContent=sessionStorage.getItem('vwoLabGtm')==='on'?'on':'off'</script>
+</body>
+</html>
