@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dynatrace lab /</title>
+<!-- PRI-4157 lab: Dynatrace agentless RUM (trial, opt-in mode on), then the demo's mensa banner, then the connector (Analytics) from ss/PRI-4157-dynatrace-connector. -->
+<script type="text/javascript" src="https://js-cdn.dynatrace.com/jstag/18b1df4492a/bf53104nbc/bb74b0ebd6694de7_complete.js" crossorigin="anonymous"></script>
+<script type="text/javascript" src="https://privy.idfystaging.com/cookie-manager/cookie-banner/assets/72c53aa1642b/56b279f0-048c-4005-a0d3-c59c9f348bfa"></script>
+<script src="/dynatrace-lab/connector.js"></script>
+<style>body{font-family:sans-serif;max-width:720px;margin:2rem auto}.tall{height:2000px;background:linear-gradient(#fff,#eef)}</style>
+</head>
+<body>
+<h1>Dynatrace lab: /</h1>
+<nav><a href="/dynatrace-lab/">/dynatrace-lab/</a> | <a href="/dynatrace-lab/second/">/dynatrace-lab/second/</a></nav>
+<p>Agent enabled: <b id="state">?</b> <button id="refresh" type="button">Refresh</button> <button id="action" type="button">Do something</button></p>
+<p>Clear this site's cookies and storage before each run. Analytics gates Dynatrace.</p>
+<div class="tall"></div>
+<p>End of page.</p>
+<script>(function(){function s(){var d=window.dtrum;document.getElementById('state').textContent=d&&d.isEnabled?String(d.isEnabled()):'agent not loaded'}document.getElementById('refresh').onclick=s;document.getElementById('action').onclick=function(){s()};setInterval(s,1000);s()})()</script>
+</body>
+</html>
