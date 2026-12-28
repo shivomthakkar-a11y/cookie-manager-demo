@@ -41,6 +41,11 @@ function isHeld(hosts) {
   })
 }
 
+// Self-gating tags load before consent, so their cookie is the evidence, not the request.
+function hasCookie(prefixes, names) {
+  return names.some((n) => prefixes.some((p) => n.startsWith(p)))
+}
+
 function App() {
   const [stats, setStats] = useState({ total: 0, running: 0 })
   const [log, setLog] = useState([])
@@ -65,10 +70,13 @@ function App() {
       let running = 0
       cards.forEach((card) => {
         const hosts = card.dataset.labHosts.split(',')
-        const isRunning = !isHeld(hosts) && urls.some((u) => hosts.some((h) => u.includes(h)))
+        const prefixes = card.dataset.labCookies?.split(',')
+        const isRunning = prefixes
+          ? hasCookie(prefixes, cookieNames())
+          : !isHeld(hosts) && urls.some((u) => hosts.some((h) => u.includes(h)))
         if (isRunning) running++
         const chip = card.querySelector('.lab-chip')
-        chip.textContent = isRunning ? 'RUNNING' : 'BLOCKED'
+        chip.textContent = isRunning ? 'RUNNING' : prefixes ? 'WAITING' : 'BLOCKED'
         chip.className = `lab-chip ${isRunning ? 'ok' : 'blk'}`
       })
       setStats({ total: cards.length, running })
@@ -101,7 +109,7 @@ function App() {
     <>
       <div className="lab-stats">
         <div className="lab-stat"><b>{stats.total}</b><span>vendors embedded</span></div>
-        <div className="lab-stat"><b className="blk">{stats.total - stats.running}</b><span>not contacted yet</span></div>
+        <div className="lab-stat"><b className="blk">{stats.total - stats.running}</b><span>blocked or waiting</span></div>
         <div className="lab-stat"><b className="ok">{stats.running}</b><span>running</span></div>
         <div className="lab-stat"><b>{firstParty.filter((c) => c.set).length}</b><span>first-party cookies set</span></div>
       </div>

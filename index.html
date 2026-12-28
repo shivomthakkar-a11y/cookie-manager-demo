@@ -12,6 +12,9 @@
     rel="stylesheet">
   <title>Privy Cookie Lab</title>
 
+  <!-- Dynatrace RUM trial, opt-in mode on: idle until the connector below enables it (PRI-4157). -->
+  <script src="https://js-cdn.dynatrace.com/jstag/18b1df4492a/bf53104nbc/bb74b0ebd6694de7_complete.js" crossorigin="anonymous"></script>
+
   <!-- Google Tag Manager. ?gtm=basic|advanced picks the Consent Mode container for this tab. -->
   <script>(function(){
     var ids={basic:'GTM-WQSDWT9B',advanced:'GTM-KS3M7CSF'},key='privyLabGtm',mode;
@@ -35,6 +38,9 @@
 
 <!-- Strict CSP? Put nonce="YOUR_NONCE" on the tag below, and make sure both script-src and style-src accept that nonce (the banner nonces its stylesheets too). Injecting this tag from your own script? Set s.nonce = "YOUR_NONCE" on the element, or window.Privy = window.Privy || {}; window.Privy.nonce = "YOUR_NONCE"; if you cannot (that fallback needs 'strict-dynamic' in script-src, or the injected tag never runs). -->
 <script type="text/javascript" src="https://cookie-manager.pyxis.privybyidfy.app/cookie-banner/assets/6a6c58d9a14c/4881b9a3-674d-46b4-9f54-0cb14e045941" nonce="__PRIVY_NONCE__"></script>
+  <!-- Both load after the banner: the Dynatrace connector, then VWO, whose account carries its own Privy connector (PRI-3724). -->
+  <script src="/dynatrace-connector.js"></script>
+  <script src="https://edge.wingify.net/tag/1317174.js"></script>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -48,7 +54,7 @@
        the browser request that vendor?) by src/lab.js. -->
   <header class="lab-header">
     <b>PRIVY <span>by IDfy</span> · Cookie Lab</b>
-    <nav><a href="#vendors">Vendors</a><a href="#techniques">Techniques</a><a href="#cookie-log">Cookie log</a></nav>
+    <nav><a href="#vendors">Vendors</a><a href="#tag-managers">Tag managers</a><a href="#techniques">Techniques</a><a href="#cookie-log">Cookie log</a></nav>
   </header>
 
   <div class="lab-hero">
@@ -144,16 +150,34 @@
     </div>
   </section>
 
+  <section id="tag-managers" class="lab-section">
+    <h2><i class="lab-dot ana"></i>Tag managers &amp; experience tools</h2>
+    <p>These load on every visit but wait for your Analytics choice before tracking (GTM: in Basic mode). The chip follows
+      the cookie, not the network.</p>
+    <div class="lab-grid">
+      <div class="lab-card" data-lab-vendor="Google Tag Manager" data-lab-hosts="www.googletagmanager.com" data-lab-cookies="_ga">
+        <div class="lab-top"><span class="lab-name">Google Tag Manager</span><span class="lab-chip"></span></div>
+        <div class="lab-embed lab-embed-pad lab-note" id="lab-gtm-note">Container GTM-WQSDWT9B</div>
+        <script>document.getElementById('lab-gtm-note').textContent='Container '+window.privyLabGtm.id+' ('+window.privyLabGtm.mode+' Consent Mode)';</script>
+        <div class="lab-meta"><span class="lab-tag">inline script</span> GA4 in the container sets <code>_ga</code>, <code>_ga_*</code></div>
+      </div>
+      <div class="lab-card" data-lab-vendor="VWO" data-lab-hosts="wingify.net" data-lab-cookies="_wingify,_vwo,_vis_opt">
+        <div class="lab-top"><span class="lab-name">VWO (Wingify)</span><span class="lab-chip"></span></div>
+        <div class="lab-embed lab-embed-pad lab-note">Account 1317174, consent mode on</div>
+        <div class="lab-meta"><span class="lab-tag">static script</span> sets <code>_wingify_consent</code></div>
+      </div>
+      <div class="lab-card" data-lab-vendor="Dynatrace" data-lab-hosts="dynatrace.com" data-lab-cookies="rxVisitor,rxvt,dtPC,dtSa">
+        <div class="lab-top"><span class="lab-name">Dynatrace RUM</span><span class="lab-chip"></span></div>
+        <div class="lab-embed lab-embed-pad lab-note">Trial agent, opt-in mode on</div>
+        <div class="lab-meta"><span class="lab-tag">static script</span> sets <code>rxVisitor*</code>, <code>rxvt*</code>, <code>dtPC*</code>, <code>dtSa*</code> after consent; <code>dtCM_*</code> always</div>
+      </div>
+    </div>
+  </section>
+
   <section class="lab-section">
     <h2><i class="lab-dot ana"></i>Analytics</h2>
     <p>Measurement tools, loaded every way sites actually load them.</p>
     <div class="lab-grid">
-      <div class="lab-card" data-lab-vendor="Google Tag Manager" data-lab-hosts="www.googletagmanager.com">
-        <div class="lab-top"><span class="lab-name">Google Tag Manager</span><span class="lab-chip"></span></div>
-        <div class="lab-embed lab-embed-pad lab-note" id="lab-gtm-note">Container GTM-WQSDWT9B</div>
-        <script>document.getElementById('lab-gtm-note').textContent='Container '+window.privyLabGtm.id+' ('+window.privyLabGtm.mode+' Consent Mode)';</script>
-        <div class="lab-meta"><span class="lab-tag">inline script</span> loads the container</div>
-      </div>
       <div class="lab-card" data-lab-vendor="Google Analytics 4" data-lab-hosts="google-analytics.com">
         <div class="lab-top"><span class="lab-name">Google Analytics 4</span><span class="lab-chip"></span></div>
         <div class="lab-embed lab-embed-pad lab-note">Fired by GTM</div>
@@ -219,7 +243,7 @@
     <p>Every way a tag reaches a page, so each blocking path is exercised.</p>
     <table class="lab-table">
       <tr><th>Technique</th><th>Example on this page</th></tr>
-      <tr><td>Static <code>&lt;script src&gt;</code></td><td>Google Ads, X, Instagram, TikTok, Pinterest, Reddit, HubSpot, Stripe</td></tr>
+      <tr><td>Static <code>&lt;script src&gt;</code></td><td>Google Ads, X, Instagram, TikTok, Pinterest, Reddit, HubSpot, Stripe, VWO, Dynatrace</td></tr>
       <tr><td>Dynamic injection (<code>el.src = …</code>)</td><td>Microsoft Clarity</td></tr>
       <tr><td>Inline script</td><td>Google Tag Manager loader</td></tr>
       <tr><td>Container-fired (GTM)</td><td>GA4, Hotjar, LinkedIn Insight</td></tr>
