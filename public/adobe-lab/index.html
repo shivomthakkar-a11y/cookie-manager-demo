@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Adobe lab (PRI-86)</title>
+<!-- The banner must be synchronous and sit above the Adobe Tags embed. -->
+<script src="/adobe-lab/banner.js"></script>
+<script src="https://assets.adobedtm.com/b817a367057f/d0ba7982e2ba/launch-e778e5887228-development.min.js"></script>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem 12rem;color:#1a1a1a}
+table{border-collapse:collapse;width:100%;margin:.5rem 0 1.5rem}th,td{text-align:left;padding:.4rem .6rem;border-bottom:1px solid #ddd}
+button{font:inherit;padding:.4rem .8rem;margin:0 .5rem .5rem 0}pre{background:#f5f5f5;padding:.8rem;white-space:pre-wrap;word-break:break-all;min-height:1.5rem}
+</style>
+</head>
+<body>
+<h1>Adobe lab (PRI-86)</h1>
+<p>The Privy Consent extension running in our Adobe sandbox. Choose in the banner and watch what Adobe is allowed to do. The page reloads once after each new choice.</p>
+<p>
+<button id="hit">Send a test page view</button>
+<button id="reset">Start again as a new visitor</button>
+</p>
+<h2>What Adobe is allowed to do</h2>
+<table><tbody id="tools"></tbody></table>
+<h2>Adobe requests on this page</h2>
+<pre id="requests">None</pre>
+<h2>Adobe cookies</h2>
+<pre id="cookies">None</pre>
+<p>Test page views go to a dummy address, so they show as failed in the Network tab. Seeing the request at all means Adobe Analytics tried to send it. This site's pages share one consent cookie, so start again here after testing another page.</p>
+<script src="/adobe-lab/lab.js"></script>
+</body>
+</html>
